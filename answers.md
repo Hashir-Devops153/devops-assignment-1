@@ -210,3 +210,28 @@ All Packages are up to date
 The whoami command displays the current username. The groups command displays the groups to which the user belongs.
 
 The sudo command provides temporary administrative privileges to execute commands. It is safer than continuously working as the root user because privileges are elevated only when required
+
+
+## Part 3: Git and GitHub
+
+### Task 3: Working Directory and Staging Area
+
+**Commands:**
+
+```bash
+echo "Learning DevOps with Ubuntu and Git." >> README.md
+git status
+git add README.md
+git status
+git commit -m "Update assignment README"
+git status
+```
+
+**Explanation:**
+
+1. Working Directory: Contains modified files that are not staged.
+2. Staging Area: Contains changes selected using git add for the next commit.
+3. Repository: Stores committed changes in Git history.
+
+The git status command displays the current state of files. The git add command stages changes, while git commit saves them permanently in the local repository.
+

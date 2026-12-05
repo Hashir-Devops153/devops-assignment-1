@@ -235,3 +235,92 @@ git status
 
 The git status command displays the current state of files. The git add command stages changes, while git commit saves them permanently in the local repository.
 
+
+## Part 4: Branching, Merge Conflicts and Pull Requests
+
+### Task 1: Feature Branch and Fast-Forward Merge
+
+**Commands:**
+
+```bash
+git switch main
+git switch -c add-notes
+echo "DevOps notes" > notes.md
+git add notes.md
+git commit -m "Add notes file"
+
+echo "Small changes make releases safer." >> notes.md
+git add notes.md
+git commit -m "Expand DevOps notes"
+
+git switch main
+git merge add-notes
+git branch -d add-notes
+git log --oneline --graph
+```
+
+**Explanation:**
+
+A branch is a separate line of development. It allows developers to work on changes without directly modifying the main branch.
+
+A fast-forward merge happens when the main branch has no new commits since the feature branch was created. Git moves the main branch pointer forward without creating a separate merge commit.
+
+
+### Task 2: Create and Resolve a Content Conflict
+
+**Explanation:**
+
+A merge conflict occurs when Git cannot automatically combine changes made in different branches.
+
+In this task, branch A and branch B modified the same line of greeting.txt differently. Git reported a content conflict.
+
+The conflict markers are:
+
+- `<<<<<<< HEAD`: Beginning of the current branch version.
+- `=======`: Separates the two versions.
+- `>>>>>>> branch-b`: End of the incoming branch version.
+
+**Resolution:**
+
+I manually edited greeting.txt and kept both greetings:
+
+```text
+Hello from A
+Hello from B
+```
+
+I removed the conflict markers, staged the file using git add and completed the merge using git commit.
+
+### Task 3: Fork, Pull Request and Code Review
+
+**Objective:** Fork a partner's repository, make changes, create a pull request and review a partner's pull request.
+
+**Steps Performed:**
+
+1. Forked Abdullah's repository into my GitHub account.
+2. Cloned the forked repository to my Ubuntu system.
+3. Created a new branch named `add-hashir-tip`.
+4. Created a file `tips/hashir.md`.
+5. Added three DevOps tips to the file.
+6. Committed and pushed the changes to GitHub.
+7. Created a pull request to the original repository.
+
+**Original Repository:**
+
+https://github.com/AbdullahRana18/devops-assignment-1
+
+**My Fork:**
+
+https://github.com/Hashir-Devops153/abdullah-devops-assignment
+
+**My Pull Request:**
+
+https://github.com/AbdullahRana18/devops-assignment-1/pull/2
+
+**Code Review:**
+
+The partner's pull request will be reviewed by providing at least two useful review comments, including a comment on a specific changed line.
+
+**Conclusion:**
+
+Forking and pull requests allow developers to contribute to other repositories without directly modifying the original project. Code reviews help improve code quality and collaboration.

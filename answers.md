@@ -75,7 +75,7 @@ data/home/hashir/assignment/linux/data: archive  reports /home/hashir/assignment
 
 **Explanation:**
 
-The `mkdir -p` command creates directories along with their parent directories if they do not already exist. The `ls -R` command displays all directories and subdirectories recursively.
+The `mkdir -p` command creates directories along with their parent direcories if they do not already exist. The `ls -R` command displays all directories and subdirectories recursively.
 
 ### Task 2: File Permissions
 
@@ -91,7 +91,8 @@ ls -l
 
 **Output:**
 
-PASTE YOUR ACTUAL TERMINAL OUTPUT HERE.
+-rw-r----- 1 hashir hashir 0 Dec  5 13:21 report.txt
+-rwxr-xr-- 1 hashir hashir 0 Dec  5 13:21 run.sh
 
 **Explanation:**
 
@@ -117,14 +118,11 @@ ls -l
 ls -l total 4 drwxr-xr-x 4 hashir hashir 4096 Dec  5 13:14 data -rw-r----- 1
 hashir hashir    0 Dec  5 13:21 report.txt 
 -rwxr-xr-- 1 hashir hashir    0 Dec  5 13:21 run.sh
-
 **Explanation:**
 
 The chmod command is used to change file permissions.
-
 - report.txt has permission 640 (rw-r-----). The owner can read and write, the group can read, and others have no permissions.
-- run.sh has permission 754 (rwxr-xr--). The owner can read, write and execute, the group can read and execute, and others can only read.
-
+- run.sh has permission 754 (rwxr-xr--). The owner can read, write and ex
 **Screenshot:** screenshots/p2t2.png
 
 
@@ -212,7 +210,61 @@ The whoami command displays the current username. The groups command displays th
 The sudo command provides temporary administrative privileges to execute commands. It is safer than continuously working as the root user because privileges are elevated only when required
 
 
+
 ## Part 3: Git and GitHub
+
+### Task 1: Initialize a Git Repository
+
+**Commands:**
+
+```bash
+cd ~/assignment/devops-assignment-1
+git init
+git config user.name
+git config user.email
+git status
+```
+
+**Output:**
+
+hashir@DESKTOP-MVPABDH:~/assignment/devops-assignment-1$ git config user.name
+Hashir-Devops153
+hashir@DESKTOP-MVPABDH:~/assignment/devops-assignment-1$ git config user.email
+hashir@cloudex.pk
+hashir@DESKTOP-MVPABDH:~/assignment/devops-assignment-1$ git status
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .gitignore
+        README.md
+        greeting.txt
+        notes.md
+
+**Explanation:**
+
+The `git init` command initializes a Git repository. Git username and email identify the author of commits. The `git status` command displays the current state of the working directory.
+
+### Task 2: Create Files and Configure .gitignore
+
+**Commands:**
+
+```bash
+cd ~/assignment/devops-assignment-1
+cat .gitignore
+mkdir -p tmp
+touch server.log tmp/file .env
+git status --ignored
+git check-ignore server.log tmp/file .env
+```
+
+**Output:**
+
+
+**Explanation:**
+
+The `.gitignore` file tells Git which files and folders should not be tracked. In this task, `*.log`, `tmp/` and `.env` are ignored. Other assignment files can be staged and committed normally.
+
+
 
 ### Task 3: Working Directory and Staging Area
 
@@ -234,6 +286,39 @@ git status
 3. Repository: Stores committed changes in Git history.
 
 The git status command displays the current state of files. The git add command stages changes, while git commit saves them permanently in the local repository.
+
+### Task 4: Connect GitHub and Push
+
+**Commands:**
+
+```bash
+git remote -v
+git branch
+git log --oneline
+git push origin main
+```
+
+**Output:**
+Enumerating objects: 15, done.
+Counting objects: 100% (15/15), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (12/12), done.
+Writing objects: 100% (15/15), 75.08 KiB | 5.00 MiB/s, done.
+Total 15 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), done.
+To github.com:Hashir-Devops153/devops-assignment-1.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+
+**GitHub Repository:**
+
+https://github.com/Hashir-Devops153/devops-assignment-1
+
+**Explanation:**
+
+The `git remote` command displays the connected remote repository. The `git push` command uploads local commits to GitHub. The `git log` command displays the commit history.
+
+
 
 
 ## Part 4: Branching, Merge Conflicts and Pull Requests
@@ -270,6 +355,30 @@ A fast-forward merge happens when the main branch has no new commits since the f
 
 **Explanation:**
 
+**Commands:**
+
+```bash
+git switch main
+echo "Hello from main" > greeting.txt
+git add greeting.txt
+git commit -m "Add main greeting"
+
+git switch -c branch-a
+echo "Hello from A" > greeting.txt
+git add greeting.txt
+git commit -m "Change greeting on branch A"
+
+git switch main
+git switch -c branch-b
+echo "Hello from B" > greeting.txt
+git add greeting.txt
+git commit -m "Change greeting on branch B"
+
+git merge branch-a
+git merge branch-b
+cat greeting.txt
+```
+
 A merge conflict occurs when Git cannot automatically combine changes made in different branches.
 
 In this task, branch A and branch B modified the same line of greeting.txt differently. Git reported a content conflict.
@@ -281,6 +390,10 @@ The conflict markers are:
 - `>>>>>>> branch-b`: End of the incoming branch version.
 
 **Resolution:**
+nano greeting.txt
+git add greeting.txt
+git commit -m "Resolve greeting merge conflict"
+cat greeting.txt
 
 I manually edited greeting.txt and kept both greetings:
 
@@ -324,3 +437,282 @@ The partner's pull request will be reviewed by providing at least two useful rev
 **Conclusion:**
 
 Forking and pull requests allow developers to contribute to other repositories without directly modifying the original project. Code reviews help improve code quality and collaboration.
+
+
+
+### Task 4: GitHub Issue and Automatic Closing
+
+**Issue Title:** Add Part 6 notes
+
+**Label:** documentation
+
+**Issue URL:**
+
+https://github.com/Hashir-Devops153/devops-assignment-1/issues/1
+
+**Commands Used to Close the Issue:**
+
+```bash
+git commit --allow-empty -m "Closes #1"
+git push origin main
+```
+
+
+**Explanation:**
+
+GitHub recognizes issue references such as `Closes #1` in commit messages. When the commit is pushed to the repository's default branch, GitHub automatically closes the referenced issu
+
+
+### Part 5:
+
+### Task 1: Apache2 Service Management
+
+**Steps Performed:**
+1. Installed Apache2 using `sudo apt install apache2 -y`.
+2. Checked service status using `systemctl status apache2`.
+3. Stopped Apache2 using `sudo systemctl stop apache2`.
+4. Verified service status using `sudo systemctl is-active apache2`.
+5. Started Apache2 again using `sudo systemctl start apache2`.
+6. Enabled Apache2 using `sudo systemctl enable apache2`.
+7. Verified startup status using `sudo systemctl is-enabled apache2`.
+8. Checked logs using `sudo journalctl -u apache2 --since today`.
+
+**Result:** Apache2 was successfully installed, started, stopped, restarted and enabled. Service logs confirmed these operations.
+
+### Task 2: Environment Variables
+
+**Steps Performed:**
+1. Created an environment variable using `export APP_ENV=staging`.
+2. Displayed its value using `echo $APP_ENV`.
+3. Verified it using `printenv APP_ENV`.
+
+**Result:** The environment variable `APP_ENV` was successfully created and displayed with the value `staging`.
+
+### Task 3: Password-less SSH Setup
+
+**Steps Performed:**
+1. Installed OpenSSH server and client.
+2. Generated a separate ED25519 SSH key pair for localhost.
+3. Used ssh-copy-id to install the public key.
+4. Tested password-less SSH login to localhost.
+5. Created hello-from-hashir.txt and transferred it using scp.
+6. Verified the transferred file and checked ~/.ssh/authorized_keys.
+
+**Result:** Successfully configured SSH key authentication and transferred a file to localhost without using SCP password authentication.
+
+**Note:** My partner was unavailable, so I used ssh localhost as permitted by the assignment.
+
+**Security:** The private key must never be shared. Anyone who obtains it may gain access to systems where its matching public key is authorized.
+
+### Part 6:
+
+
+### Task 1: System Report Script
+
+**Script:** `scripts/sys_report.sh`
+
+**Script Code:**
+
+```bash
+#!/bin/bash
+
+HOSTNAME_VALUE=$(hostname)
+TODAY=$(date +%Y-%m-%d)
+CURRENT_USER=$(whoami)
+
+echo "System Report"
+echo "Hostname: $HOSTNAME_VALUE"
+echo "Date: $TODAY"
+echo "Current User: $CURRENT_USER"
+echo "Disk Usage:"
+df -h /
+```
+
+**Commands:**
+
+```bash
+chmod +x scripts/sys_report.sh
+./scripts/sys_report.sh
+```
+
+**Output:**
+
+```text
+System Report
+Hostname: DESKTOP-MVPABDH
+Date: 2026-12-05
+Current User: hashir
+Disk Usage:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.8G  954G   1%
+```
+
+**Explanation:**
+
+The script uses command substitution to collect the hostname, current date and username. The `df -h /` command displays disk usage of the root filesystem in a human-readable format.
+
+### Task 2: Linux Backup Script
+
+**Script:** `scripts/backup_linux.sh`
+
+**Script Code:**
+
+```bash
+#!/bin/bash
+
+SOURCE="$HOME/assignment/linux"
+BACKUP_DIR="$HOME/assignment/backups"
+TIMESTAMP=$(date +%Y-%m-%d-%H%M)
+
+if [ ! -d "$SOURCE" ]; then
+    echo "Error: Source folder does not exist."
+    exit 1
+fi
+
+mkdir -p "$BACKUP_DIR"
+
+tar -czf "$BACKUP_DIR/linux-$TIMESTAMP.tar.gz" -C "$HOME/assignment" linux
+
+echo "Backup created successfully: linux-$TIMESTAMP.tar.gz"
+```
+
+**Commands:**
+
+```bash
+chmod +x scripts/backup_linux.sh
+./scripts/backup_linux.sh
+ls -lh ~/assignment/backups/
+tar -tzf ~/assignment/backups/linux-*.tar.gz
+```
+
+**Output:**
+
+hashir@DESKTOP-MVPABDH:~/assignment/devops-assignment-1$ ./scripts/backup_linux.sh
+Backup created successfully: linux-2026-12-05-1541.tar.gz
+hashir@DESKTOP-MVPABDH:~/assignment/devops-assignment-1$ ls -lh ~/assignment/backups/
+total 4.0K
+-rw-r--r-- 1 hashir hashir 360 Dec  5 15:41 linux-2026-12-05-1541.tar.gz
+hashir@DESKTOP-MVPABDH:~/assignment/devops-assignment-1$ tar -tzf ~/assignment/backups/linux-*.tar.gz
+linux/
+linux/data/
+linux/data/archive/
+linux/data/reports/
+linux/report.txt
+linux/server.log
+linux/run.sh
+
+**Missing Source Test:**
+
+```bash
+mv ~/assignment/linux ~/assignment/linux-temp
+./scripts/backup_linux.sh
+echo $?
+mv ~/assignment/linux-temp ~/assignment/linux
+```
+
+**Output:**
+
+hashir@DESKTOP-MVPABDH:~/assignment/devops-assignment-1$ mv ~/assignment/linux ~/assignment/linux-temp
+hashir@DESKTOP-MVPABDH:~/assignment/devops-assignment-1$ ./scripts/backup_linux.sh
+Error: Source folder does not exist.
+hashir@DESKTOP-MVPABDH:~/assignment/devops-assignment-1$ echo $?
+1
+hashir@DESKTOP-MVPABDH:~/assignment/devops-assignment-1$ mv ~/assignment/linux-temp ~/assignment/linux
+
+**Explanation:**
+
+The script creates a compressed tar.gz archive of the Linux assignment folder. It creates the backup directory if it does not exist. If the source directory is missing, the script displays an error and exits with status 1.
+
+
+### Task 3: Website Availability Check Script
+
+**Script:** `scripts/site_check.sh`
+
+**Script Code:**
+
+```bash
+#!/bin/bash
+
+CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost)
+
+if [ "$CODE" = "200" ]; then
+    echo "OK"
+else
+    echo "FAIL: HTTP $CODE"
+    exit 1
+fi
+```
+
+**Commands:**
+
+```bash
+chmod +x scripts/site_check.sh
+sudo systemctl start apache2
+./scripts/site_check.sh
+echo $?
+
+sudo systemctl stop apache2
+./scripts/site_check.sh
+echo $?
+```
+
+**Output:**
+
+ ./scripts/site_check.sh
+OK
+hashir@DESKTOP-MVPABDH:~/assignment/devops-assignment-1$ echo $?
+0
+hashir@DESKTOP-MVPABDH:~/assignment/devops-assignment-1$ sudo systemctl stop apache2
+hashir@DESKTOP-MVPABDH:~/assignment/devops-assignment-1$ ./scripts/site_check.sh
+FAIL: HTTP 000
+hashir@DESKTOP-MVPABDH:~/assignment/devops-assignment-1$ echo $?
+1
+
+**Explanation:**
+
+The script uses curl to check the HTTP status code of localhost. If the status code is 200, it prints OK and exits successfully. Otherwise, it prints FAIL with the HTTP status code and exits with status 1.
+
+### Task 4: Schedule a Cron Job
+
+**Cron Expression:**
+
+```cron
+*/2 * * * * /bin/bash /home/hashir/assignment/devops-assignment-1/scripts/sys_report.sh >> /home/hashir/assignment/cron.log 2>&1
+```
+
+**Commands:**
+
+```bash
+crontab -e
+crontab -l
+tail -n 30 ~/assignment/cron.log
+```
+
+**Output:**
+
+System Report
+Hostname: DESKTOP-MVPABDH
+Date: 2026-12-05
+Current User: hashir
+Disk Usage:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.8G  954G   1% /
+System Report
+Hostname: DESKTOP-MVPABDH
+Date: 2026-12-05
+Current User: hashir
+Disk Usage:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.8G  954G   1% /
+
+**Additional Cron Expressions:**
+
+```cron
+30 14 * * * command
+0 6 * * 1-5 command
+```
+
+**Explanation:**
+
+The first expression schedules a job every day at 2:30 PM. The second schedules a job from Monday to Friday at 6:00 AM. The installed cron job runs the system report every two minutes and appends its output to cron.log.
+

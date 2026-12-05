@@ -1,4 +1,14 @@
+
 # DevOps Assignment 1
+# Student Information
+
+- Full Name: S M Hashir
+- Roll Number: 15487
+- Section: Devops
+- GitHub Repository: https://github.com/Hashir-Devops153/devops-assignment-1
+- Partner Name: Abdullah
+- My Pull Request: https://github.com/AbdullahRana18/devops-assignment-1/pull/2
+
 
 ## Part 1: DevOps Concepts
 
